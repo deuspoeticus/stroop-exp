@@ -57,5 +57,50 @@ const testTrial = {
   response_ends_trial: true,    // the first valid key ends the trial
 };
 
+const CONGRUENT_REPEATS = 6;
+const INCONGRUENT_REPEATS = 2;
+
+function buildTrialList() {
+  const trials = [];
+  for (const word of COLOURS) {
+    for (const ink of COLOURS) {
+      const congruent = word === ink;
+      const repeats = congruent ? CONGRUENT_REPEATS : INCONGRUENT_REPEATS;
+      for (let i = 0; i < repeats; i++) {
+        trials.push({
+          word, ink,      // shorthand for word: word, ink: ink
+          condition: congruent ? "congruent" : "incongruent",
+          correct_key: KEY_FOR_COLOUR[ink],
+        });
+      }
+    }
+  }
+  return trials;
+}
+
+const stroopTrial = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: () => stroopWord(
+    jsPsych.evaluateTimelineVariable("word"),
+    jsPsych.evaluateTimelineVariable("ink")),
+  choices: VALID_KEYS,
+  response_ends_trial: true,
+};
+
+const fixation = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: '<div class="fixation">+</div>',
+  choices: "NO_KEYS",       // no key can end it
+  trial_duration: 500,      // it ends itself after 500 ms
+};
+
+const trialProcedure = {
+  timeline: [fixation, stroopTrial],              // what to run for each row
+  timeline_variables: buildTrialList(), // the rows
+  randomize_order: true,                // shuffle the rows
+};
+
+
+
 showKeyMapping()
 jsPsych.run([instructions, testTrial]);

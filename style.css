@@ -10,11 +10,23 @@ html, body {
 
 .jspsych-display-element { background: #1b1b1b; color: #d8d8d8; }
 
-/* ---------- Stimulus ---------- */
+#key-mapping {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 72px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  border-top: 1px solid #333;
+  background: #151515;
+  color: #a8a8a8;
+}
+.mapping-item kbd { margin-right: 8px; }
+
+.fixation { font-size: 64px; color: #8a8a8a; }
 
 .stroop-word { font-size: 96px; font-weight: 700; user-select: none; }
-
-/* ---------- Instructions ---------- */
 
 .instructions {
   max-width: 640px;
