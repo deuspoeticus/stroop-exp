@@ -100,7 +100,5 @@ const trialProcedure = {
   randomize_order: true,                // shuffle the rows
 };
 
-
-
 showKeyMapping()
-jsPsych.run([instructions, testTrial]);
+jsPsych.run([instructions, trialProcedure]);
