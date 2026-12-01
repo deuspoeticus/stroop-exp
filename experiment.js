@@ -119,8 +119,8 @@ const instructions = {
         ${COLOURS.map((c) => `<tr><td><kbd>${KEY_FOR_COLOUR[c].toUpperCase()}</kbd></td>
                                <td>${swatch(c)}${c}</td></tr>`).join("")}
       </table>
-      <p>The mapping stays visible at the bottom of the screen.
-         Respond as quickly and accurately as you can.</p>
+      <p>The mapping stays visible at the bottom of the screen.</p>
+      <p>Respond as quickly and accurately as you can.</p>
       <p class="prompt">Press <kbd>SPACE</kbd> to begin.</p>
     </div>`,
   choices: [" "],               // the space bar is written " "
