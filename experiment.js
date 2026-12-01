@@ -78,6 +78,8 @@ function buildTrialList() {
   return trials;
 }
 
+let trialCounter = 0;
+
 const stroopTrial = {
   type: jsPsychHtmlKeyboardResponse,
   stimulus: () => stroopWord(
@@ -85,6 +87,22 @@ const stroopTrial = {
     jsPsych.evaluateTimelineVariable("ink")),
   choices: VALID_KEYS,
   response_ends_trial: true,
+
+  data: {
+    task: "stroop",
+    word: jsPsych.timelineVariable("word"),
+    ink_colour: jsPsych.timelineVariable("ink"),
+    condition: jsPsych.timelineVariable("condition"),
+    correct_key: jsPsych.timelineVariable("correct_key"),
+  },
+
+  on_finish: (data) => {
+    trialCounter += 1;
+    data.trial_number = trialCounter;
+    data.key_pressed = data.response;
+    data.correct = data.response === data.correct_key ? 1 : 0;
+    data.rt_ms = Math.round(data.rt);
+  },
 };
 
 const fixation = {
