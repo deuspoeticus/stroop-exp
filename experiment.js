@@ -20,6 +20,13 @@ const hello = {
   stimulus: "<p>Hello. Press any key.</p>",
 };
 
+function showKeyMapping() {
+  document.getElementById("key-mapping").innerHTML = COLOURS.map(
+    (c) => `<span class="mapping-item"><kbd>${KEY_FOR_COLOUR[c].toUpperCase()}</kbd>
+            ${swatch(c)}${c}</span>`
+  ).join("");
+}
+
 function swatch(colour) {
   return `<span class="swatch" style="background: ${PALETTE[colour].hex}"></span>`;
 }
