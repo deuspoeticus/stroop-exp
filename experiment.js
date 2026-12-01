@@ -57,4 +57,5 @@ const testTrial = {
   response_ends_trial: true,    // the first valid key ends the trial
 };
 
-jsPsych.run([hello]);
+showKeyMapping()
+jsPsych.run([instructions, testTrial]);
