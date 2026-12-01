@@ -20,4 +20,34 @@ const hello = {
   stimulus: "<p>Hello. Press any key.</p>",
 };
 
+function swatch(colour) {
+  return `<span class="swatch" style="background: ${PALETTE[colour].hex}"></span>`;
+}
+
+const instructions = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: `
+    <div class="instructions">
+      <h1>Colour-naming task</h1>
+      <p>Report the <b>ink colour</b> of the word and <b>ignore what the word says</b>.</p>
+      <table class="mapping-table">
+        ${COLOURS.map((c) => `<tr><td><kbd>${KEY_FOR_COLOUR[c].toUpperCase()}</kbd></td>
+                               <td>${swatch(c)}${c}</td></tr>`).join("")}
+      </table>
+      <p class="prompt">Press <kbd>SPACE</kbd> to begin.</p>
+    </div>`,
+  choices: [" "],               // the space bar is written " "
+};
+
+function stroopWord(word, ink) {
+  return `<div class="stroop-word" style="color: ${PALETTE[ink].hex}">${word.toUpperCase()}</div>`;
+}
+
+const testTrial = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: stroopWord("red", "blue"),
+  choices: VALID_KEYS,          // only these keys count; others are ignored
+  response_ends_trial: true,    // the first valid key ends the trial
+};
+
 jsPsych.run([hello]);
