@@ -13,6 +13,9 @@ const KEY_FOR_COLOUR = Object.fromEntries(COLOURS.map((c) => [c, PALETTE[c].key]
 
 const VALID_KEYS = Object.values(KEY_FOR_COLOUR);
 
+const CSV_COLUMNS = ["trial_number", "word", "ink_colour", "condition",
+                     "key_pressed", "correct", "rt_ms"];
+
 const jsPsych = initJsPsych({ display_element: "experiment" });
 
 const hello = {
@@ -118,5 +121,44 @@ const trialProcedure = {
   randomize_order: true,                // shuffle the rows
 };
 
+function resultsAsCsv() {
+  const rows = jsPsych.data.get().filter({ task: "stroop" }).values();
+  const lines = [CSV_COLUMNS.join(",")];                  // header line
+  for (const row of rows) {
+    lines.push(CSV_COLUMNS.map((c) => row[c]).join(","));  // one line per trial
+  }
+  return lines.join("\n") + "\n";
+}
+
+function localTimestamp() {
+  const d = new Date(), pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+}
+
+function downloadCsv() {
+  const blob = new Blob([resultsAsCsv()], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `stroop_results_${localTimestamp()}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+const end = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: () => `
+    <div class="end-screen">
+      <p>All trials are done. Thank you!</p>
+      <p>${jsPsych.data.get().filter({ task: "stroop" }).count()} trials were recorded.</p>
+      <button id="download-csv" class="download-button">Download results (CSV)</button>
+    </div>`,
+  choices: "NO_KEYS",
+  on_load: () => document.getElementById("download-csv")
+                         .addEventListener("click", downloadCsv),
+};
+
 showKeyMapping()
-jsPsych.run([instructions, trialProcedure]);
+jsPsych.run([instructions, trialProcedure, end]);

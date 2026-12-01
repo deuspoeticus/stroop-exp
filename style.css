@@ -63,3 +63,16 @@ kbd, .jspsych-display-element kbd {
   margin-right: 7px;
   border-radius: 3px;
 }
+
+.download-button {
+  margin-top: 16px;
+  padding: 12px 28px;
+  border: 1px solid #6b6b6b;
+  border-radius: 8px;
+  background: #2a2a2a;
+  color: #f0f0f0;
+  font: inherit;          /* buttons don't inherit the page font by default */
+  cursor: pointer;
+}
+
+.download-button:hover { background: #3a3a3a; }
